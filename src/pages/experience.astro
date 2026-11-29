@@ -1,0 +1,38 @@
+---
+import InnerLayout from '../layouts/InnerLayout.astro';
+import Entry from '../components/Entry.astro';
+import { navigation } from '../data/navigation';
+import { experience, profile } from '../data/resume';
+
+const page = navigation.find((item) => item.id === 'experience');
+if (!page) {
+	throw new Error('Missing experience navigation');
+}
+---
+
+<InnerLayout
+	title={`${page.heading} — ${profile.fullName}`}
+	description={page.description}
+	kicker={page.kicker}
+	heading={page.heading}
+	current={page.id}
+>
+	<div class="list">
+		{
+			experience.map((role) => (
+				<Entry
+					title={role.title}
+					detail={`${role.organization} · ${role.location}`}
+					dates={role.dates}
+					points={role.points}
+				/>
+			))
+		}
+	</div>
+</InnerLayout>
+
+<style>
+	.list {
+		margin-top: clamp(1.6rem, 3vw, 2.6rem);
+	}
+</style>

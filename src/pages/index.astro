@@ -1,0 +1,159 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionIndex from '../components/SectionIndex.astro';
+import { profile } from '../data/resume';
+
+const description = profile.intro;
+---
+
+<BaseLayout title={`${profile.fullName} — ${profile.role}`} description={description}>
+	<div class="home">
+		<header class="meta">
+			<p>Portfolio</p>
+			<p>{profile.studyLine}</p>
+		</header>
+
+		<main id="content" class="stage">
+			<div class="mark">
+				<img
+					class="silhouette"
+					src="/bhavya-silhouette.png"
+					alt=""
+					width="689"
+					height="858"
+					decoding="async"
+				/>
+				<h1 class="wordmark">{profile.displayName}</h1>
+			</div>
+			<div class="band">
+				<div class="intro">
+					<p class="kicker">{profile.role}</p>
+					<p class="line">{profile.intro}</p>
+				</div>
+				<SectionIndex variant="home" />
+			</div>
+		</main>
+
+		<footer class="meta foot">
+			<p>{profile.location}</p>
+			<p>© {new Date().getFullYear()}</p>
+		</footer>
+	</div>
+</BaseLayout>
+
+<style>
+	.home {
+		min-height: 100dvh;
+		display: flex;
+		flex-direction: column;
+		padding: var(--pad);
+	}
+
+	.meta {
+		position: relative;
+		z-index: 2;
+		display: flex;
+		justify-content: space-between;
+		gap: 1rem;
+		margin: 0;
+	}
+
+	.meta p {
+		margin: 0;
+		color: var(--muted);
+		font-family: var(--font-mono);
+		font-size: 0.68rem;
+		letter-spacing: 0.16em;
+		text-transform: uppercase;
+	}
+
+	.stage {
+		position: relative;
+		flex: 1;
+		display: flex;
+		flex-direction: column;
+		justify-content: flex-end;
+		padding-bottom: clamp(0.4rem, 1.5vh, 1rem);
+	}
+
+	.mark {
+		position: relative;
+	}
+
+	.silhouette {
+		position: absolute;
+		z-index: 0;
+		left: 50%;
+		bottom: 0;
+		height: min(250%, calc(100dvh - 15rem));
+		width: auto;
+		max-width: none;
+		transform: translateX(-50%);
+		opacity: 0.2;
+		pointer-events: none;
+		user-select: none;
+	}
+
+	.wordmark {
+		position: relative;
+		z-index: 1;
+		margin: 0;
+		color: var(--accent);
+		font-family: var(--font-display);
+		font-size: calc((100vw - (2 * var(--pad))) / 4.48);
+		font-weight: 400;
+		line-height: 0.78;
+		letter-spacing: -0.055em;
+		text-transform: uppercase;
+		white-space: nowrap;
+	}
+
+	.band {
+		position: relative;
+		z-index: 2;
+		display: grid;
+		grid-template-columns: minmax(0, 28rem) minmax(16rem, 1fr);
+		gap: 1rem 3rem;
+		align-items: end;
+		margin-top: clamp(0.8rem, 2vh, 1.4rem);
+	}
+
+	.kicker {
+		margin: 0;
+		color: var(--text);
+		font-size: 0.95rem;
+		font-weight: 500;
+		letter-spacing: -0.02em;
+	}
+
+	.line {
+		max-width: 32ch;
+		margin: 0.4rem 0 0;
+		color: var(--muted);
+		font-size: 0.92rem;
+		line-height: 1.5;
+	}
+
+	.foot {
+		margin-top: 0.75rem;
+	}
+
+	@media (max-width: 900px) {
+		.band {
+			grid-template-columns: 1fr;
+			gap: 0.5rem;
+		}
+	}
+
+	@media (max-width: 700px) {
+		.meta {
+			flex-direction: column;
+			gap: 0.35rem;
+		}
+
+		.stage {
+			justify-content: flex-end;
+			padding-top: 2.5rem;
+		}
+	}
+</style>

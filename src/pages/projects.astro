@@ -1,0 +1,38 @@
+---
+import InnerLayout from '../layouts/InnerLayout.astro';
+import Entry from '../components/Entry.astro';
+import { navigation } from '../data/navigation';
+import { profile, projects } from '../data/resume';
+
+const page = navigation.find((item) => item.id === 'projects');
+if (!page) {
+	throw new Error('Missing projects navigation');
+}
+---
+
+<InnerLayout
+	title={`${page.heading} — ${profile.fullName}`}
+	description={page.description}
+	kicker={page.kicker}
+	heading={page.heading}
+	current={page.id}
+>
+	<div class="list">
+		{
+			projects.map((project) => (
+				<Entry
+					title={`${project.title} — ${project.subtitle}`}
+					stack={project.stack}
+					href={project.href}
+					points={project.points}
+				/>
+			))
+		}
+	</div>
+</InnerLayout>
+
+<style>
+	.list {
+		margin-top: clamp(1.6rem, 3vw, 2.6rem);
+	}
+</style>

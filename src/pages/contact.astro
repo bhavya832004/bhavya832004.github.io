@@ -1,0 +1,33 @@
+---
+import InnerLayout from '../layouts/InnerLayout.astro';
+import { navigation } from '../data/navigation';
+import { profile } from '../data/resume';
+
+const page = navigation.find((item) => item.id === 'contact');
+if (!page) {
+	throw new Error('Missing contact navigation');
+}
+---
+
+<InnerLayout
+	title={`${page.heading} — ${profile.fullName}`}
+	description={page.description}
+	kicker={page.kicker}
+	heading={page.heading}
+	current={page.id}
+>
+	<div class="contact-list">
+		<p class="contact-place">
+			<span class="fact-meta">Based in</span>
+			{profile.location}
+		</p>
+		<a href={`mailto:${profile.email}`}>
+			<span class="fact-meta">Email</span>
+			{profile.email}
+		</a>
+		<a href={profile.github}>
+			<span class="fact-meta">GitHub</span>
+			{profile.githubLabel}
+		</a>
+	</div>
+</InnerLayout>

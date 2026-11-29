@@ -1,0 +1,73 @@
+---
+import { navigation } from '../data/navigation';
+
+interface Props {
+	current?: string;
+	variant?: 'home' | 'bar';
+}
+
+const { current, variant = 'bar' } = Astro.props;
+---
+
+<nav class:list={['index', variant === 'home' && 'index--home']} aria-label="Sections">
+	{
+		navigation.map((item) => (
+			<a href={item.href} aria-current={current === item.id ? 'page' : undefined}>
+				<span class="num">{item.index}</span>
+				<span>{item.label}</span>
+			</a>
+		))
+	}
+</nav>
+
+<style>
+	.index {
+		display: flex;
+		flex-wrap: nowrap;
+		justify-content: flex-end;
+		align-content: flex-end;
+		gap: 0.4rem;
+		width: 100%;
+	}
+
+	.index a {
+		display: inline-flex;
+		align-items: center;
+		flex: 0 0 auto;
+		min-height: 44px;
+		padding: 0 0.55rem;
+		border: 1px solid var(--accent);
+		color: var(--text);
+		font-family: var(--font-mono);
+		font-size: 0.66rem;
+		letter-spacing: 0.08em;
+		line-height: 1;
+		text-transform: uppercase;
+		text-decoration: none;
+		white-space: nowrap;
+	}
+
+	.num {
+		margin-right: 0.45rem;
+		color: var(--muted);
+	}
+
+	a:hover,
+	a:hover .num,
+	a[aria-current='page'],
+	a[aria-current='page'] .num {
+		border-color: var(--accent);
+		color: var(--accent);
+	}
+
+	@media (max-width: 760px) {
+		.index,
+		.index--home {
+			flex-direction: column;
+			flex-wrap: nowrap;
+			align-items: flex-start;
+			align-content: flex-start;
+			justify-content: flex-start;
+		}
+	}
+</style>

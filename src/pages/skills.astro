@@ -1,0 +1,33 @@
+---
+import InnerLayout from '../layouts/InnerLayout.astro';
+import { navigation } from '../data/navigation';
+import { profile, skillGroups } from '../data/resume';
+
+const page = navigation.find((item) => item.id === 'skills');
+if (!page) {
+	throw new Error('Missing skills navigation');
+}
+---
+
+<InnerLayout
+	title={`${page.heading} — ${profile.fullName}`}
+	description={page.description}
+	kicker={page.kicker}
+	heading={page.heading}
+	current={page.id}
+>
+	<div class="skill-grid">
+		{
+			skillGroups.map((group) => (
+				<section>
+					<h2>{group.label}</h2>
+					<ul>
+						{group.items.map((item) => (
+							<li>{item}</li>
+						))}
+					</ul>
+				</section>
+			))
+		}
+	</div>
+</InnerLayout>

@@ -1,0 +1,134 @@
+---
+interface Props {
+	title: string;
+	detail?: string;
+	dates?: string;
+	stack?: string;
+	href?: string;
+	points?: string[];
+}
+
+const { title, detail, dates, stack, href, points = [] } = Astro.props;
+---
+
+<article class="entry">
+	<div class="aside">
+		{dates && <p class="dates">{dates}</p>}
+		{detail && <p class="detail">{detail}</p>}
+		{stack && <p class="stack">{stack}</p>}
+		{
+			href && (
+				<a class="repo" href={href}>
+					Repository
+				</a>
+			)
+		}
+	</div>
+	<div>
+		<h2>{title}</h2>
+		{
+			points.length > 0 && (
+				<ul>
+					{points.map((point) => (
+						<li>{point}</li>
+					))}
+				</ul>
+			)
+		}
+	</div>
+</article>
+
+<style>
+	.entry {
+		display: grid;
+		grid-template-columns: minmax(11rem, 16rem) minmax(0, 1fr);
+		gap: 0.8rem 2.5rem;
+		padding: 1.7rem 0;
+		border-top: 1px solid var(--line);
+	}
+
+	.entry:last-child {
+		border-bottom: 1px solid var(--line);
+	}
+
+	.dates,
+	.stack,
+	.repo {
+		margin: 0;
+		font-family: var(--font-mono);
+		font-size: 0.72rem;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+
+	.dates,
+	.stack {
+		color: var(--muted);
+	}
+
+	.detail {
+		margin: 0.45rem 0 0;
+		color: var(--text);
+		font-size: 0.95rem;
+		line-height: 1.45;
+	}
+
+	.stack {
+		margin-top: 0.7rem;
+		line-height: 1.5;
+	}
+
+	.repo {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		margin-top: 0.2rem;
+		color: var(--accent);
+		text-decoration: none;
+	}
+
+	h2 {
+		margin: 0;
+		font-family: var(--font-body);
+		font-size: clamp(1.25rem, 2vw, 1.6rem);
+		font-weight: 500;
+		letter-spacing: -0.03em;
+		line-height: 1.2;
+	}
+
+	ul {
+		margin: 0.85rem 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	li {
+		position: relative;
+		max-width: 44rem;
+		margin-top: 0.7rem;
+		padding-left: 1rem;
+		color: var(--muted);
+		line-height: 1.6;
+	}
+
+	li::before {
+		content: '';
+		position: absolute;
+		left: 0;
+		top: 0.72em;
+		width: 0.45rem;
+		height: 1px;
+		background: var(--accent);
+	}
+
+	@media (max-width: 760px) {
+		.entry {
+			grid-template-columns: 1fr;
+			gap: 0.35rem;
+		}
+
+		.aside {
+			order: 2;
+		}
+	}
+</style>

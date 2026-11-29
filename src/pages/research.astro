@@ -1,0 +1,23 @@
+---
+import InnerLayout from '../layouts/InnerLayout.astro';
+import { navigation } from '../data/navigation';
+import { profile, research } from '../data/resume';
+
+const page = navigation.find((item) => item.id === 'research');
+if (!page) {
+	throw new Error('Missing research navigation');
+}
+---
+
+<InnerLayout
+	title={`${page.heading} — ${profile.fullName}`}
+	description={page.description}
+	kicker={page.kicker}
+	heading={page.heading}
+	current={page.id}
+>
+	<article class="publication">
+		<p>{research.title}</p>
+		<p class="fact-meta">Published in the {research.publication}</p>
+	</article>
+</InnerLayout>

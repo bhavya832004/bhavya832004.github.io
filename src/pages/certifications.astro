@@ -1,0 +1,49 @@
+---
+import InnerLayout from '../layouts/InnerLayout.astro';
+import { navigation } from '../data/navigation';
+import { certifications, profile } from '../data/resume';
+
+const page = navigation.find((item) => item.id === 'certifications');
+if (!page) {
+	throw new Error('Missing certifications navigation');
+}
+---
+
+<InnerLayout
+	title={`${page.heading} — ${profile.fullName}`}
+	description={page.description}
+	kicker={page.kicker}
+	heading={page.heading}
+	current={page.id}
+>
+	<ol class="facts certs">
+		{
+			certifications.map((item, index) => (
+				<li>
+					<span class="num">{String(index + 1).padStart(2, '0')}</span>
+					{item}
+				</li>
+			))
+		}
+	</ol>
+</InnerLayout>
+
+<style>
+	.certs {
+		margin-top: clamp(1.5rem, 3vw, 2.4rem);
+	}
+
+	.certs li {
+		display: flex;
+		gap: 1rem;
+		align-items: baseline;
+	}
+
+	.num {
+		flex: none;
+		color: var(--muted);
+		font-family: var(--font-mono);
+		font-size: 0.72rem;
+		letter-spacing: 0.12em;
+	}
+</style>

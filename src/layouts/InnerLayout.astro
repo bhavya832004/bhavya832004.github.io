@@ -1,0 +1,85 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import SectionIndex from '../components/SectionIndex.astro';
+
+interface Props {
+	title: string;
+	description: string;
+	kicker: string;
+	heading: string;
+	current: string;
+}
+
+const { title, description, kicker, heading, current } = Astro.props;
+---
+
+<BaseLayout title={title} description={description}>
+	<div class="page">
+		<header class="site-header">
+			<a class="mark" href="/">BHAVYA</a>
+			<SectionIndex current={current} />
+		</header>
+		<main id="content">
+			<p class="page-kicker">{kicker}</p>
+			<h1 class="page-title">{heading}</h1>
+			<slot />
+		</main>
+	</div>
+</BaseLayout>
+
+<style>
+	.page {
+		min-height: 100dvh;
+		padding: var(--pad) var(--pad) 4.5rem;
+	}
+
+	.site-header {
+		display: flex;
+		flex-wrap: nowrap;
+		align-items: flex-start;
+		justify-content: space-between;
+		gap: 0.5rem 1.5rem;
+		padding-bottom: 1rem;
+		border-bottom: 1px solid var(--line);
+	}
+
+	.mark {
+		font-family: var(--font-display);
+		font-size: 1.45rem;
+		line-height: 1;
+		letter-spacing: -0.045em;
+		color: var(--accent);
+		text-decoration: none;
+		padding-top: 0.7rem;
+	}
+
+	.site-header :global(.index) {
+		flex: 1 1 auto;
+		justify-content: flex-end;
+	}
+
+	@media (max-width: 760px) {
+		.site-header {
+			flex-wrap: wrap;
+		}
+	}
+
+	.page-kicker {
+		margin: clamp(2.4rem, 6vw, 4.5rem) 0 0;
+		font-family: var(--font-mono);
+		font-size: 0.72rem;
+		letter-spacing: 0.16em;
+		text-transform: uppercase;
+		color: var(--accent);
+	}
+
+	.page-title {
+		margin: 0.4rem 0 0;
+		font-family: var(--font-display);
+		font-size: clamp(2.7rem, 8vw, 6.4rem);
+		font-weight: 400;
+		line-height: 0.86;
+		letter-spacing: -0.045em;
+		text-transform: uppercase;
+	}
+</style>
