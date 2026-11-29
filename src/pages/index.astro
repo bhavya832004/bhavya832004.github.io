@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionIndex from '../components/SectionIndex.astro';
+import SocialLinks from '../components/SocialLinks.astro';
 import { profile } from '../data/resume';
 
 const description = profile.intro;
@@ -26,9 +27,12 @@ const description = profile.intro;
 				<h1 class="wordmark">{profile.displayName}</h1>
 			</div>
 			<div class="band">
-				<div class="intro">
-					<p class="kicker">{profile.role}</p>
-					<p class="line">{profile.intro}</p>
+				<div class="lead">
+					<div class="intro">
+						<p class="kicker">{profile.role}</p>
+						<p class="line">{profile.intro}</p>
+					</div>
+					<SocialLinks />
 				</div>
 				<SectionIndex variant="home" />
 			</div>
@@ -111,11 +115,24 @@ const description = profile.intro;
 	.band {
 		position: relative;
 		z-index: 2;
-		display: grid;
-		grid-template-columns: minmax(0, 28rem) minmax(16rem, 1fr);
-		gap: 1rem 3rem;
-		align-items: end;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-end;
+		justify-content: space-between;
+		gap: 1rem 1.5rem;
 		margin-top: clamp(0.8rem, 2vh, 1.4rem);
+	}
+
+	.lead {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-end;
+		gap: 0.85rem 1.1rem;
+		min-width: 0;
+	}
+
+	.intro {
+		max-width: 28rem;
 	}
 
 	.kicker {
@@ -134,14 +151,24 @@ const description = profile.intro;
 		line-height: 1.5;
 	}
 
+	.band :global(.index) {
+		width: auto;
+		flex: 0 1 auto;
+		margin-left: auto;
+	}
+
 	.foot {
 		margin-top: 0.75rem;
 	}
 
 	@media (max-width: 900px) {
 		.band {
-			grid-template-columns: 1fr;
-			gap: 0.5rem;
+			flex-direction: column;
+			align-items: flex-start;
+		}
+
+		.band :global(.index) {
+			margin-left: 0;
 		}
 	}
 

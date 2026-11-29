@@ -23,11 +23,58 @@ if (!page) {
 		</p>
 		<a href={`mailto:${profile.email}`}>
 			<span class="fact-meta">Email</span>
-			{profile.email}
+			<span class="contact-row">
+				<svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+					<path
+						fill="currentColor"
+						d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2Zm0 4-8 5L4 8V6l8 5 8-5v2Z"
+					></path>
+				</svg>
+				{profile.email}
+			</span>
 		</a>
-		<a href={profile.github}>
+		<a href={profile.github} target="_blank" rel="noopener noreferrer">
 			<span class="fact-meta">GitHub</span>
-			{profile.githubLabel}
+			<span class="contact-row">
+				<svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+					<path
+						fill="currentColor"
+						d="M12 2C6.477 2 2 6.584 2 12.253c0 4.53 2.865 8.367 6.839 9.72.5.094.682-.222.682-.493 0-.243-.009-.887-.014-1.741-2.782.619-3.369-1.376-3.369-1.376-.455-1.184-1.11-1.5-1.11-1.5-.908-.637.069-.624.069-.624 1.004.072 1.532 1.057 1.532 1.057.892 1.567 2.341 1.114 2.91.852.091-.663.35-1.114.636-1.37-2.22-.259-4.555-1.14-4.555-5.073 0-1.12.39-2.036 1.029-2.754-.103-.26-.446-1.302.098-2.714 0 0 .84-.276 2.75 1.052A9.35 9.35 0 0 1 12 6.958c.85.004 1.705.118 2.504.346 1.909-1.328 2.748-1.052 2.748-1.052.546 1.412.203 2.454.1 2.714.64.718 1.028 1.634 1.028 2.754 0 3.943-2.339 4.811-4.566 5.065.359.317.679.943.679 1.901 0 1.372-.012 2.477-.012 2.814 0 .273.18.591.688.491C19.138 20.617 22 16.78 22 12.253 22 6.584 17.523 2 12 2Z"
+					></path>
+				</svg>
+				{profile.githubLabel}
+			</span>
+		</a>
+		<a href={profile.tableau} target="_blank" rel="noopener noreferrer">
+			<span class="fact-meta">Tableau Public</span>
+			<span class="contact-row">
+				<svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+					<path
+						fill="currentColor"
+						d="M11.29 2h1.42v3.14h3.14V6.7h-3.14v3.15h-1.42V6.7H8.15V5.14h3.14V2ZM3.57 8.57h1.43v2.28H7.28v1.15H5V14.3H3.57v-2.3H1.28v-1.14H3.57V8.57Zm13.72 0H18.7v2.28h2.29v1.15H18.7v2.3h-1.41v-2.3h-2.29v-1.14h2.29V8.57ZM11.29 12.86h1.42v3.14h3.14v1.43h-3.14V20.7h-1.42v-3.27H8.15v-1.43h3.14v-3.14ZM7.14 16.57h1.43V18h1.43v1.14H8.57v1.43H7.14v-1.43H5.71V18h1.43v-1.43Zm8.57 0H17.14V18h1.43v1.14h-1.43v1.43h-1.43v-1.43H14.29V18h1.42v-1.43Z"
+					></path>
+				</svg>
+				{profile.tableauLabel}
+			</span>
 		</a>
 	</div>
 </InnerLayout>
+
+<style>
+	.contact-row {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.7rem;
+	}
+
+	.contact-icon {
+		width: 1.15rem;
+		height: 1.15rem;
+		flex: 0 0 auto;
+		color: var(--muted);
+	}
+
+	.contact-list a:hover .contact-icon {
+		color: var(--accent);
+	}
+</style>

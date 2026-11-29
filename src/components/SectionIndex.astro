@@ -13,8 +13,7 @@ const { current, variant = 'bar' } = Astro.props;
 	{
 		navigation.map((item) => (
 			<a href={item.href} aria-current={current === item.id ? 'page' : undefined}>
-				<span class="num">{item.index}</span>
-				<span>{item.label}</span>
+				{item.label}
 			</a>
 		))
 	}
@@ -35,7 +34,7 @@ const { current, variant = 'bar' } = Astro.props;
 		align-items: center;
 		flex: 0 0 auto;
 		min-height: 44px;
-		padding: 0 0.55rem;
+		padding: 0 0.7rem;
 		border: 1px solid var(--accent);
 		color: var(--text);
 		font-family: var(--font-mono);
@@ -47,15 +46,8 @@ const { current, variant = 'bar' } = Astro.props;
 		white-space: nowrap;
 	}
 
-	.num {
-		margin-right: 0.45rem;
-		color: var(--muted);
-	}
-
 	a:hover,
-	a:hover .num,
-	a[aria-current='page'],
-	a[aria-current='page'] .num {
+	a[aria-current='page'] {
 		border-color: var(--accent);
 		color: var(--accent);
 	}

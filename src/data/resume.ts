@@ -8,6 +8,8 @@ export const profile = {
 	email: 'bhavyaramesh.bioinfo@gmail.com',
 	github: 'https://github.com/bhavya832004',
 	githubLabel: 'github.com/bhavya832004',
+	tableau: 'https://public.tableau.com/app/profile/bhavya.ramesh1116',
+	tableauLabel: 'public.tableau.com/app/profile/bhavya.ramesh1116',
 	studyLine: 'M.Tech Data Science · KPRIET',
 	summary:
 		'Data Science and Analytics professional with a B.Tech in Bioinformatics and an ongoing M.Tech in Data Science (since August 2026). Hands-on with Python, SQL, Tableau and Power BI for data cleansing, extraction, transformation and statistical analysis, and currently building finance-reporting experience as an ERP Analyst, where I reconcile project and procurement data and deliver structured reports to senior stakeholders. Published researcher in machine learning. Keen to apply analytical, modelling and presentation skills to KPI forecasting and marketing ROI insights.',
