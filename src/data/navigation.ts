@@ -46,7 +46,7 @@ export const navigation: NavItem[] = [
 		kicker: '04 — Research',
 		heading: 'Research',
 		description:
-			'Published research on multiomics integration for idiopathic pulmonary fibrosis through machine learning.',
+			'Published research on multi-omics integration for idiopathic pulmonary fibrosis through machine learning in JETIR, June 2025.',
 	},
 	{
 		id: 'skills',

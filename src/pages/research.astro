@@ -7,6 +7,14 @@ const page = navigation.find((item) => item.id === 'research');
 if (!page) {
 	throw new Error('Missing research navigation');
 }
+
+const meta = [
+	{ label: 'Journal', value: research.publication },
+	{ label: 'Paper ID', value: research.paperId },
+	{ label: 'Published', value: `${research.date} · Volume ${research.volume} · Issue ${research.issue}` },
+	{ label: 'ISSN', value: research.issn },
+	{ label: 'DOI', value: research.doi, href: research.doiRecordUrl },
+];
 ---
 
 <InnerLayout
@@ -17,7 +25,112 @@ if (!page) {
 	current={page.id}
 >
 	<article class="publication">
-		<p>{research.title}</p>
-		<p class="fact-meta">Published in the {research.publication}</p>
+		<p class="title">{research.title}</p>
+
+		<ul class="meta">
+			{
+				meta.map((item) => (
+					<li>
+						<span class="label">{item.label}</span>
+						{item.href ? (
+							<a href={item.href} target="_blank" rel="noopener noreferrer">
+								{item.value}
+							</a>
+						) : (
+							<span>{item.value}</span>
+						)}
+					</li>
+				))
+			}
+		</ul>
+
+		<div class="links">
+			<a href={research.pdfUrl} target="_blank" rel="noopener noreferrer">PDF</a>
+			<a href={research.doiRecordUrl} target="_blank" rel="noopener noreferrer">DOI</a>
+		</div>
 	</article>
 </InnerLayout>
+
+<style>
+	.publication {
+		max-width: 48rem;
+		margin-top: clamp(1.5rem, 3vw, 2.4rem);
+	}
+
+	.title {
+		margin: 0;
+		font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+		font-weight: 500;
+		letter-spacing: -0.03em;
+		line-height: 1.3;
+	}
+
+	.meta {
+		margin: 1.6rem 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.meta li {
+		display: grid;
+		grid-template-columns: 7.5rem minmax(0, 1fr);
+		gap: 0.8rem 1.2rem;
+		padding: 0.9rem 0;
+		border-top: 1px solid var(--line);
+		align-items: baseline;
+	}
+
+	.meta li:last-child {
+		border-bottom: 1px solid var(--line);
+	}
+
+	.label {
+		font-family: var(--font-mono);
+		font-size: 0.72rem;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		color: var(--muted);
+	}
+
+	.meta a {
+		color: var(--accent);
+		text-decoration: none;
+		overflow-wrap: anywhere;
+	}
+
+	.meta a:hover {
+		text-decoration: underline;
+	}
+
+	.links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.55rem;
+		margin-top: 1.5rem;
+	}
+
+	.links a {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		padding: 0 0.85rem;
+		border: 1px solid var(--accent);
+		color: var(--text);
+		font-family: var(--font-mono);
+		font-size: 0.68rem;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		text-decoration: none;
+	}
+
+	.links a:hover {
+		color: var(--accent);
+	}
+
+	@media (max-width: 640px) {
+		.meta li {
+			grid-template-columns: 1fr;
+			gap: 0.35rem;
+		}
+	}
+</style>

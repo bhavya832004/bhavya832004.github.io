@@ -91,8 +91,18 @@ export const projects = [
 ];
 
 export const research = {
-	title: 'Integration of Multiomics Data for Idiopathic Pulmonary Fibrosis through Machine Learning',
+	title: 'Integration of Multi-Omics Data for Idiopathic Pulmonary Fibrosis through Machine Learning',
 	publication: 'Journal of Emerging Technologies and Innovative Research (JETIR)',
+	paperId: 'JETIR2506599',
+	date: 'June 2025',
+	volume: '12',
+	issue: '6',
+	issn: '2349-5162',
+	doi: '10.56975/jetir.v12i6.564993',
+	doiUrl: 'https://doi.org/10.56975/jetir.v12i6.564993',
+	doiRecordUrl:
+		'https://search.crossref.org/search/works?q=10.56975%2Fjetir.v12i6.564993&from_ui=yes',
+	pdfUrl: 'https://www.jetir.org/papers/JETIR2506599.pdf',
 };
 
 export const skillGroups = [
